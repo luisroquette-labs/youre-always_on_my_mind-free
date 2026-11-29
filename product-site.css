@@ -30,11 +30,7 @@ button { font: inherit; }
 .nav-row { display: flex; align-items: center; justify-content: space-between; min-height: 76px; }
 .brand { display: inline-flex; align-items: center; gap: 12px; font: 750 .9rem ui-monospace, "SFMono-Regular", Menlo, monospace; letter-spacing: -.03em; }
 .brand > span:last-child > span { color: #8090b4; }
-.brand-symbol { position: relative; display: block; width: 28px; height: 24px; }
-.brand-symbol::before, .brand-symbol::after { content: ""; position: absolute; height: 1px; background: #536890; transform-origin: left; }
-.brand-symbol::before { top: 8px; left: 6px; width: 18px; transform: rotate(24deg); }.brand-symbol::after { top: 17px; left: 7px; width: 17px; transform: rotate(-19deg); }
-.brand-symbol i { position: absolute; z-index: 1; width: 8px; height: 8px; border-radius: 50%; box-shadow: 0 0 14px currentColor; }
-.brand-symbol i:nth-child(1) { top: 5px; left: 0; color: var(--cyan); background: currentColor; }.brand-symbol i:nth-child(2) { top: 14px; left: 10px; color: var(--violet); background: currentColor; }.brand-symbol i:nth-child(3) { top: 1px; right: 0; color: var(--mint); background: currentColor; }
+.brand-symbol { display: block; width: 32px; height: 32px; }
 .site-header nav, footer nav { display: flex; align-items: center; gap: 28px; color: #9aa9c8; font-size: .75rem; font-weight: 700; }
 .site-header nav a:hover, footer nav a:hover { color: white; }
 .nav-cta { padding: 10px 16px; color: var(--night) !important; background: white; border-radius: 999px; }
