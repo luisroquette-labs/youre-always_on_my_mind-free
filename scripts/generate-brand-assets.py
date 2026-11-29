@@ -5,7 +5,7 @@ from pathlib import Path
 import math
 
 import cairosvg
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
 BRAND = ROOT / 'assets' / 'brand'
@@ -16,7 +16,13 @@ SANS = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
 
 
 def icon(size):
-    return Image.open(BytesIO(cairosvg.svg2png(url=str(SVG), output_width=size, output_height=size))).convert('RGBA')
+    image = Image.open(BytesIO(cairosvg.svg2png(url=str(SVG), output_width=size, output_height=size))).convert('RGBA')
+    scale = 4
+    mask = Image.new('L', (size * scale, size * scale), 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, size * scale - 1, size * scale - 1), radius=52 * size * scale / 240, fill=255)
+    mask = mask.resize((size, size), Image.Resampling.LANCZOS)
+    image.putalpha(ImageChops.multiply(image.getchannel('A'), mask))
+    return image
 
 
 image = Image.new('RGB', (1200, 630))

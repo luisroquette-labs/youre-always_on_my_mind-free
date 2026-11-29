@@ -15,7 +15,6 @@ if (ids.length !== new Set(ids).size) throw new Error('Duplicate IDs found');
 if (tabs !== 3) throw new Error(`Expected three memory tabs, found ${tabs}`);
 if (!ids.includes('memory-panel')) throw new Error('Memory panel is missing');
 await Promise.all(refs.map((ref) => access(resolve(root, ref))));
-console.log(`Site validation passed: one H1, ${ids.length} unique IDs, three memory tabs, no missing assets`);
 
 const meta = (key) => {
   const tag = [...html.matchAll(/<meta\b[^>]*>/gi)].map((match) => match[0])
@@ -52,4 +51,4 @@ if (!/<img\b(?=[^>]*\bclass=["'][^"']*\bbrand-symbol\b)(?=[^>]*\bsrc=["']assets\
     /<[^>]*class=["'][^"']*\bbrand-symbol\b[^"']*["'][^>]*>\s*<i\b/i.test(header)) {
   throw new Error('Header must use the v0.3.0 brand icon');
 }
-console.log('Brand metadata, PNG dimensions, favicons and header validated');
+console.log(`Site validation passed: one H1, ${ids.length} unique IDs, three memory tabs, no missing assets; brand metadata, PNG dimensions, favicons and header validated`);
